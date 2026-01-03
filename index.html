@@ -1,0 +1,56 @@
+
+FUNCTION contains(T : ARRAY OF INTEGER; n : INTEGER; x : INTEGER) : BOOLEAN
+VAR i : INTEGER
+BEGIN
+    FOR i ← 1 TO n DO
+        IF T[i] = x THEN
+            RETURN TRUE
+        ENDIF
+    ENDFOR
+    RETURN FALSE
+END
+
+FUNCTION sum_distinct(A : ARRAY OF INTEGER; nA : INTEGER;
+                      B : ARRAY OF INTEGER; nB : INTEGER) : INTEGER
+VAR i, sum : INTEGER
+BEGIN
+    sum ← 0
+
+    // Add elements in A that are not in B
+    FOR i ← 1 TO nA DO
+        IF NOT contains(B, nB, A[i]) THEN
+            sum ← sum + A[i]
+        ENDIF
+    ENDFOR
+
+    // Add elements in B that are not in A (vice versa)
+    FOR i ← 1 TO nB DO
+        IF NOT contains(A, nA, B[i]) THEN
+            sum ← sum + B[i]
+        ENDIF
+    ENDFOR
+
+    RETURN sum
+END
+
+ALGORITHM problem1_sum_of_distinct
+VAR
+    A, B : ARRAY[1..100] OF INTEGER     // adjust max size as needed
+    nA, nB, i : INTEGER
+    result : INTEGER
+BEGIN
+    // --- Read Set 1 ---
+    Write("Enter size of Set 1: "); Read(nA)
+    FOR i ← 1 TO nA DO
+        Read(A[i])
+    ENDFOR
+
+    // --- Read Set 2 ---
+    Write("Enter size of Set 2: "); Read(nB)
+    FOR i ← 1 TO nB DO
+        Read(B[i])
+    ENDFOR
+
+    result ← sum_distinct(A, nA, B, nB)
+    Write("Sum of distinct elements = ", result)
+END
